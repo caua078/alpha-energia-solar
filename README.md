@@ -13,6 +13,7 @@ Landing page estática, responsiva e pronta para publicação na Netlify. O simu
 ├── css/styles.css                # identidade visual e responsividade
 ├── js/config.js                  # configurações editáveis
 ├── js/app.js                     # máscaras, validação, cálculo e envios
+├── google-apps-script/           # webhook opcional para Google Sheets
 └── netlify.toml                  # publicação, cabeçalhos e rota amigável
 ```
 
@@ -46,6 +47,10 @@ Se a detecção de formulários estiver desativada no projeto, abra **Forms** no
 No painel do site, abra **Forms** e selecione o formulário desejado. `lead-iniciado` mostra quem concluiu a primeira etapa; `simulacao-concluida` contém os dados, cálculos e rastreamento completos. O `simulation_id` permite relacionar as duas submissões.
 
 Em **Project configuration > Notifications > Form submission notifications**, adicione notificações por e-mail, Slack ou webhook e selecione os formulários. Os nomes de menus podem variar conforme atualizações do painel.
+
+## Enviar leads para o Google Sheets
+
+O diretório `google-apps-script/` contém um webhook pronto para receber o formulário `simulacao-concluida` e adicionar uma linha ao Google Sheets. Siga `google-apps-script/CONFIGURACAO.md`. O ID da planilha e o token do webhook devem ficar somente nas propriedades privadas do Apps Script e na configuração da Netlify — nunca no frontend ou no GitHub.
 
 ## Trocar logo e imagens
 
