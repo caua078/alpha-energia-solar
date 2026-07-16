@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simule gratuitamente quanto você pode economizar com energia solar.">
+  <meta name="theme-color" content="#073b73">
+  <title>Simulador de economia | Alpha Energia Solar</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#simulador">Ir para o simulador</a>
+
+  <main class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Alpha Energia Solar — página inicial">
+          <img class="brand__logo" src="assets/alpha-logo.webp" width="487" height="311" alt="Alpha Energia Solar">
+        </a>
+        <span class="header-note"><span aria-hidden="true">●</span> Atendimento em <span data-region>REGIÃO</span></span>
+      </header>
+
+      <div class="hero__grid">
+        <section class="intro" aria-labelledby="page-title">
+          <span class="eyebrow"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 10 3 3 7-7"/></svg> Simulação gratuita</span>
+          <h1 id="page-title" data-headline>Descubra quanto você pode economizar com energia solar</h1>
+          <p class="intro__lead" data-subheadline>Faça uma estimativa gratuita em menos de 1 minuto e descubra o potencial de economia do seu imóvel.</p>
+          <ul class="benefits" aria-label="Benefícios da simulação">
+            <li><span aria-hidden="true">✓</span> Simulação gratuita</li>
+            <li><span aria-hidden="true">✓</span> Resultado imediato</li>
+            <li><span aria-hidden="true">✓</span> Atendimento especializado</li>
+          </ul>
+
+        </section>
+
+        <section class="calculator" id="simulador" aria-labelledby="form-title">
+          <div class="calculator__topline">
+            <div>
+              <span class="calculator__kicker">Simulador solar</span>
+              <h2 id="form-title">Comece sua estimativa</h2>
+            </div>
+            <span class="step-count" id="step-count" aria-live="polite">1 de 3</span>
+          </div>
+
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+          <form id="solar-form" novalidate>
+            <fieldset class="form-step is-active" data-step="1">
+              <legend class="sr-only">Etapa 1: seus dados</legend>
+              <p class="step-intro">Preencha seus dados para personalizarmos a simulação.</p>
+
+              <div class="field">
+                <label for="full-name">Nome completo</label>
+                <input id="full-name" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required>
+                <span class="field-error" id="name-error"></span>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="whatsapp">WhatsApp</label>
+                  <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" maxlength="15" required>
+                  <span class="field-error" id="whatsapp-error"></span>
+                </div>
+                <div class="field">
+                  <label for="state">Estado</label>
+                  <select id="state" name="estado" autocomplete="address-level1" required>
+                    <option value="">Selecione</option>
+                    <option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option>
+                  </select>
+                  <span class="field-error" id="state-error"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="city">Cidade</label>
+                <select id="city" name="cidade" autocomplete="address-level2" disabled required>
+                  <option value="">Selecione primeiro o estado</option>
+                </select>
+                <span class="field-error" id="city-error"></span>
+              </div>
+
+              <button class="button button--primary" type="button" id="step-one-submit">
+                <span>Calcular minha economia</span><span class="button__arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="consent">Ao continuar, você concorda em receber contato da nossa equipe sobre sua simulação. Consulte nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="2">
+              <legend class="sr-only">Etapa 2: dados do imóvel</legend>
+              <p class="step-intro">Agora conte um pouco sobre o seu consumo e imóvel.</p>
+
+              <div class="field">
+                <label for="energy-bill">Valor médio mensal da conta</label>
+                <div class="money-input"><span aria-hidden="true">R$</span><input id="energy-bill" name="valor_conta" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" required></div>
+                <span class="field-error" id="bill-error"></span>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="property-type">Tipo de imóvel</label>
+                  <select id="property-type" name="tipo_imovel" required>
+                    <option value="">Selecione</option><option value="residencial">Residencial</option><option value="comercial">Comercial</option><option value="rural">Rural</option><option value="industrial">Industrial</option>
+                  </select>
+                  <span class="field-error" id="property-error"></span>
+                </div>
+                <div class="field">
+                  <label for="property-status">O imóvel é</label>
+                  <select id="property-status" name="situacao_imovel" required>
+                    <option value="">Selecione</option><option value="proprio">Próprio</option><option value="alugado">Alugado</option>
+                  </select>
+                  <span class="field-error" id="status-error"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="connection-type">Tipo de ligação <span>(opcional)</span></label>
+                <select id="connection-type" name="tipo_ligacao">
+                  <option value="">Selecione</option><option value="monofasica">Monofásica</option><option value="bifasica">Bifásica</option><option value="trifasica">Trifásica</option><option value="nao-sei">Não sei</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button class="button button--back" type="button" data-back>← Voltar</button>
+                <button class="button button--primary" type="button" id="calculate-submit"><span>Ver minha economia estimada</span><span class="button__arrow" aria-hidden="true">→</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step result-step" data-step="3" aria-live="polite">
+              <legend class="sr-only">Etapa 3: resultado estimado</legend>
+              <div class="result-heading">
+                <span class="result-heading__icon" aria-hidden="true">✓</span>
+                <div><span>Estimativa concluída</span><h3>Seu potencial de economia</h3></div>
+              </div>
+              <div class="result-hero">
+                <span>Economia mensal estimada</span>
+                <strong id="monthly-saving">R$ 0,00</strong>
+                <small>Percentual estimado: <b id="saving-percentage">0%</b></small>
+              </div>
+              <dl class="result-grid">
+                <div><dt>Conta atual</dt><dd id="current-bill">R$ 0,00</dd></div>
+                <div><dt>Economia anual</dt><dd id="annual-saving">R$ 0,00</dd></div>
+                <div class="result-grid__wide"><dt id="long-term-label">Projeção em 25 anos</dt><dd id="long-term-saving">R$ 0,00</dd></div>
+              </dl>
+              <p class="estimate-note">Esta é uma estimativa inicial. O resultado definitivo depende da tarifa da distribuidora, consumo, localização, características do imóvel e dimensionamento do sistema.</p>
+              <a class="button button--whatsapp" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> Quero uma análise completa</a>
+              <button class="button button--restart" type="button" id="restart">Fazer nova simulação</button>
+              <p class="submission-status" id="submission-status" aria-live="polite"></p>
+            </fieldset>
+          </form>
+          <div class="form-live" id="form-live" aria-live="assertive" aria-atomic="true"></div>
+        </section>
+      </div>
+
+      <footer class="hero-footer">
+        <span>Resultado estimado com base nas informações fornecidas.</span>
+        <span><b data-company-name>Alpha Energia Solar</b> · Energia inteligente para o seu futuro.</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Formulários estáticos de detecção do Netlify. Mantê-los no HTML publicado. -->
+  <div class="netlify-forms" aria-hidden="true">
+    <form name="lead-iniciado" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="lead-iniciado"><p><label>Não preencha: <input name="bot-field"></label></p>
+      <input name="simulation_id"><input name="nome"><input name="whatsapp"><input name="estado"><input name="cidade"><input name="data_hora"><input name="pagina_url"><input name="referrer"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_term"><input name="utm_content">
+    </form>
+    <form name="simulacao-concluida" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="simulacao-concluida"><p><label>Não preencha: <input name="bot-field"></label></p>
+      <input name="simulation_id"><input name="nome"><input name="whatsapp"><input name="estado"><input name="cidade"><input name="valor_conta"><input name="tipo_imovel"><input name="situacao_imovel"><input name="tipo_ligacao"><input name="percentual_economia"><input name="economia_mensal"><input name="economia_anual"><input name="periodo_projecao_anos"><input name="economia_longo_prazo"><input name="data_hora"><input name="pagina_url"><input name="referrer"><input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_term"><input name="utm_content">
+    </form>
+  </div>
+</body>
+</html>
