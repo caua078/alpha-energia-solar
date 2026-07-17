@@ -21,9 +21,13 @@
   let citiesRequest = null;
   const citiesCache = new Map();
 
+  function limitText(value, maxLength) {
+    return String(value || "").trim().slice(0, maxLength);
+  }
+
   function applyConfig() {
-    document.documentElement.style.setProperty("--primary", config.colors.primary);
-    document.documentElement.style.setProperty("--secondary", config.colors.secondary);
+    if (/^#[0-9a-f]{6}$/i.test(config.colors.primary)) document.documentElement.style.setProperty("--primary", config.colors.primary);
+    if (/^#[0-9a-f]{6}$/i.test(config.colors.secondary)) document.documentElement.style.setProperty("--secondary", config.colors.secondary);
     $$('[data-company-name]').forEach((el) => { el.textContent = config.companyName; });
     $$('[data-region]').forEach((el) => { el.textContent = config.region; });
     $("[data-headline]").textContent = config.texts.headline;
@@ -117,7 +121,7 @@
     currentStep = step;
     $$(".form-step").forEach((panel) => panel.classList.toggle("is-active", Number(panel.dataset.step) === step));
     $("#step-count").textContent = `${step} de 3`;
-    $("#progress-bar").style.width = `${(step / 3) * 100}%`;
+    $("#progress").dataset.step = String(step);
     live.textContent = `Etapa ${step} de 3.`;
     const active = $(`.form-step[data-step='${step}']`);
     const target = $("input, select, a, button", active);
@@ -135,8 +139,12 @@
 
   function trackingData() {
     const params = new URLSearchParams(window.location.search);
-    const data = { data_hora: new Date().toISOString(), pagina_url: window.location.href, referrer: document.referrer || "direto" };
-    utmKeys.forEach((key) => { data[key] = params.get(key) || ""; });
+    const data = {
+      data_hora: new Date().toISOString(),
+      pagina_url: limitText(window.location.href, 2048),
+      referrer: limitText(document.referrer || "direto", 2048)
+    };
+    utmKeys.forEach((key) => { data[key] = limitText(params.get(key), 200); });
     return data;
   }
 
@@ -206,7 +214,7 @@
   function stepOneData() {
     return {
       simulation_id: simulationId,
-      nome: $("#full-name").value.trim(),
+      nome: limitText($("#full-name").value, 120),
       whatsapp: normalizePhone($("#whatsapp").value),
       estado: $("#state").value,
       cidade: $("#city").value
@@ -265,6 +273,7 @@
 
     const status = $("#submission-status");
     status.textContent = "Salvando sua simulação…";
+    try { sessionStorage.removeItem("alpha_simulation"); } catch (error) { console.warn("Não foi possível limpar o sessionStorage.", error); }
     try {
       await submitNetlify("simulacao-concluida", fullData);
       status.textContent = "Simulação registrada com segurança.";

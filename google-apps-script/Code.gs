@@ -5,6 +5,7 @@
  */
 
 const SHEET_NAME = 'Simulacoes';
+const VALID_STATES = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 
 const HEADERS = [
   'Recebido em',
@@ -52,12 +53,8 @@ function doPost(e) {
 
   try {
     const payload = parsePayload_(e);
-    const data = payload.data || payload;
-    const simulationId = safeCell_(data.simulation_id || '');
-
-    if (!simulationId) {
-      return jsonResponse_({ ok: false, error: 'simulation_id ausente.' });
-    }
+    const data = validatePayload_(payload.data || payload);
+    const simulationId = data.simulation_id;
 
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
@@ -123,6 +120,92 @@ function parsePayload_(e) {
     }
   }
   return e && e.parameter ? e.parameter : {};
+}
+
+/**
+ * Não confia nos valores recebidos do navegador. Limita textos, valida opções e
+ * recalcula as economias antes de gravar para proteger a integridade da planilha.
+ */
+function validatePayload_(input) {
+  if (!input || typeof input !== 'object') throw new Error('Payload inválido.');
+
+  const simulationId = requiredText_(input.simulation_id, 100, 'simulation_id');
+  if (!/^[A-Za-z0-9-]{10,100}$/.test(simulationId)) throw new Error('simulation_id inválido.');
+
+  const nome = requiredText_(input.nome, 120, 'nome');
+  if ((nome.match(/[A-Za-zÀ-ÿ]/g) || []).length < 2) throw new Error('Nome inválido.');
+
+  const whatsapp = requiredText_(input.whatsapp, 13, 'whatsapp').replace(/\D/g, '');
+  if (!/^55[1-9]{2}(?:9\d{8}|\d{8})$/.test(whatsapp)) throw new Error('WhatsApp inválido.');
+
+  const estado = enumText_(input.estado, VALID_STATES, 'estado');
+  const cidade = requiredText_(input.cidade, 120, 'cidade');
+  const valorConta = boundedNumber_(input.valor_conta, 0.01, 10000000, 'valor_conta');
+  const tipoImovel = enumText_(input.tipo_imovel, ['residencial','comercial','rural','industrial'], 'tipo_imovel');
+  const situacaoImovel = enumText_(input.situacao_imovel, ['proprio','alugado'], 'situacao_imovel');
+  const tipoLigacao = optionalEnumText_(input.tipo_ligacao, ['monofasica','bifasica','trifasica','nao-sei'], 'tipo_ligacao');
+  const percentual = boundedNumber_(input.percentual_economia, 0, 100, 'percentual_economia');
+  const periodo = boundedNumber_(input.periodo_projecao_anos, 1, 50, 'periodo_projecao_anos');
+  const economiaMensal = roundMoney_(valorConta * percentual / 100);
+  const economiaAnual = roundMoney_(economiaMensal * 12);
+  const economiaLongoPrazo = roundMoney_(economiaAnual * periodo);
+
+  return {
+    simulation_id: simulationId,
+    nome: nome,
+    whatsapp: whatsapp,
+    estado: estado,
+    cidade: cidade,
+    valor_conta: valorConta,
+    tipo_imovel: tipoImovel,
+    situacao_imovel: situacaoImovel,
+    tipo_ligacao: tipoLigacao,
+    percentual_economia: percentual,
+    economia_mensal: economiaMensal,
+    economia_anual: economiaAnual,
+    periodo_projecao_anos: periodo,
+    economia_longo_prazo: economiaLongoPrazo,
+    data_hora: optionalText_(input.data_hora, 40),
+    pagina_url: optionalText_(input.pagina_url, 2048),
+    referrer: optionalText_(input.referrer, 2048),
+    utm_source: optionalText_(input.utm_source, 200),
+    utm_medium: optionalText_(input.utm_medium, 200),
+    utm_campaign: optionalText_(input.utm_campaign, 200),
+    utm_term: optionalText_(input.utm_term, 200),
+    utm_content: optionalText_(input.utm_content, 200)
+  };
+}
+
+function requiredText_(value, maxLength, field) {
+  const text = String(value === undefined || value === null ? '' : value).trim();
+  if (!text || text.length > maxLength) throw new Error(field + ' inválido.');
+  return text;
+}
+
+function optionalText_(value, maxLength) {
+  return String(value === undefined || value === null ? '' : value).trim().slice(0, maxLength);
+}
+
+function enumText_(value, allowed, field) {
+  const text = String(value || '');
+  if (allowed.indexOf(text) === -1) throw new Error(field + ' inválido.');
+  return text;
+}
+
+function optionalEnumText_(value, allowed, field) {
+  const text = String(value || '');
+  if (!text) return '';
+  return enumText_(text, allowed, field);
+}
+
+function boundedNumber_(value, min, max, field) {
+  const number = Number(String(value).replace(',', '.'));
+  if (!Number.isFinite(number) || number < min || number > max) throw new Error(field + ' inválido.');
+  return number;
+}
+
+function roundMoney_(value) {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
 function isDuplicate_(sheet, simulationId) {

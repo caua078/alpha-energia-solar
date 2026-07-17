@@ -45,3 +45,7 @@ O token fica apenas nas propriedades privadas do Apps Script e na configuração
 4. No Apps Script, use **Execuções** para diagnosticar eventuais falhas.
 
 O `simulation_id` impede que uma repetição do mesmo webhook crie linhas duplicadas.
+
+## Atualizações de segurança do script
+
+Sempre que `Code.gs` for alterado no repositório, copie novamente o conteúdo para o Apps Script e publique uma **nova versão** em **Implantar > Gerenciar implantações > Editar**. Salvar o arquivo no editor não atualiza sozinho a versão pública do Web App.

@@ -45,7 +45,7 @@
             <span class="step-count" id="step-count" aria-live="polite">1 de 3</span>
           </div>
 
-          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+          <div class="progress" id="progress" data-step="1" aria-hidden="true"><span></span></div>
 
           <form id="solar-form" novalidate>
             <fieldset class="form-step is-active" data-step="1">
@@ -54,7 +54,7 @@
 
               <div class="field">
                 <label for="full-name">Nome completo</label>
-                <input id="full-name" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required>
+                <input id="full-name" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" minlength="2" maxlength="120" required>
                 <span class="field-error" id="name-error"></span>
               </div>
 
