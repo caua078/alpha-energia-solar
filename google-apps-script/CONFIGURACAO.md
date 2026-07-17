@@ -22,27 +22,31 @@ Esta integração recebe somente o formulário Netlify `simulacao-concluida` e a
 
 Não use a URL de teste terminada em `/dev`.
 
-## 3. Criar o webhook na Netlify
+## 3. Configurar a sincronização segura na Netlify
+
+O Google Apps Script redireciona respostas do `ContentService` para `script.googleusercontent.com`. O projeto inclui uma Netlify Function que acompanha esse redirecionamento e escuta diretamente o evento verificado de envio de formulário, sem depender de notificações HTTP.
+
+1. Na Netlify, abra **Project configuration > Environment variables**.
+2. Crie as duas variáveis abaixo, marcando-as como secretas quando essa opção existir:
+   - `GOOGLE_SHEETS_WEBHOOK_URL`: URL do Apps Script terminada em `/exec`, sem `?token=`.
+   - `GOOGLE_SHEETS_WEBHOOK_TOKEN`: o mesmo valor de `WEBHOOK_TOKEN` salvo nas propriedades do Apps Script.
+3. Faça um novo deploy para disponibilizar a função com as variáveis.
+
+## 4. Remover o webhook antigo
 
 1. Na Netlify, abra **Project configuration > Notifications > Emails and webhooks**.
-2. Em **Form submission notifications**, clique em **Add notification > Outgoing webhook**.
-3. Escolha somente o formulário `simulacao-concluida`.
-4. Informe a URL no formato:
+2. Em **Form submission notifications**, abra **Options** no webhook antigo e escolha **Delete notification**.
+3. Não crie outro HTTP POST request. A função `google-sheets-sync` é acionada automaticamente quando a Netlify verifica uma submissão.
 
-```text
-https://script.google.com/macros/s/SEU_DEPLOYMENT_ID/exec?token=SEU_WEBHOOK_TOKEN
-```
+O evento é autenticado internamente pela Netlify. O token do Google fica somente nas propriedades privadas do Apps Script e nas variáveis protegidas da Netlify.
 
-5. Salve a notificação.
-
-O token fica apenas nas propriedades privadas do Apps Script e na configuração protegida da Netlify. Não o coloque no código.
-
-## 4. Testar
+## 5. Testar
 
 1. Faça uma simulação completa no site publicado.
 2. Confirme a submissão em **Netlify > Forms > simulacao-concluida**.
 3. Abra a planilha e confirme a nova aba `Simulacoes` e a linha criada.
 4. No Apps Script, use **Execuções** para diagnosticar eventuais falhas.
+5. Na Netlify, abra **Logs & metrics > Functions** e confirme uma execução da função `google-sheets-sync` com a mensagem de sincronização.
 
 O `simulation_id` impede que uma repetição do mesmo webhook crie linhas duplicadas.
 

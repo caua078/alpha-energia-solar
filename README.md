@@ -13,6 +13,7 @@ Landing page estática, responsiva e pronta para publicação na Netlify. O simu
 ├── css/styles.css                # identidade visual e responsividade
 ├── js/config.js                  # configurações editáveis
 ├── js/app.js                     # máscaras, validação, cálculo e envios
+├── netlify/functions/            # ponte segura e confiável para o Apps Script
 ├── google-apps-script/           # webhook opcional para Google Sheets
 └── netlify.toml                  # publicação, cabeçalhos e rota amigável
 ```
@@ -50,7 +51,7 @@ Em **Project configuration > Notifications > Form submission notifications**, ad
 
 ## Enviar leads para o Google Sheets
 
-O diretório `google-apps-script/` contém um webhook pronto para receber o formulário `simulacao-concluida` e adicionar uma linha ao Google Sheets. Siga `google-apps-script/CONFIGURACAO.md`. O ID da planilha e o token do webhook devem ficar somente nas propriedades privadas do Apps Script e na configuração da Netlify — nunca no frontend ou no GitHub.
+O diretório `google-apps-script/` contém o código que adiciona uma linha ao Google Sheets. A função `netlify/functions/google-sheets-sync.mjs` escuta diretamente os envios de formulário verificados pela Netlify, acompanha o redirecionamento obrigatório do Google e faz até três tentativas. Siga `google-apps-script/CONFIGURACAO.md`. URLs e tokens devem ficar somente nas variáveis protegidas da Netlify e nas propriedades privadas do Apps Script — nunca no frontend ou no GitHub.
 
 ## Trocar logo e imagens
 
