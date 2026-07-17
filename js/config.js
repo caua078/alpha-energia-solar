@@ -1,7 +1,7 @@
 /* Configurações editáveis da landing page. Não inclua chaves secretas neste arquivo. */
 window.ALPHA_CONFIG = Object.freeze({
   companyName: "Alpha Energia Solar",
-  whatsapp: "5511999999999",
+  whatsapp: "5586999383290",
   region: "REGIÃO",
   estimatedSavingPercentage: 90,
   projectionYears: 25,
